@@ -1,0 +1,19 @@
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* Initial hidden states only when JS is on; JS reveals them. Reduced-motion users never hide. */
+.js [data-reveal]{opacity:0;transform:translateY(34px)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js .reveal-img img{transform:scale(1.15)}
+.wipe{visibility:hidden;position:fixed;inset:0;background:var(--forest);z-index:900;transform:translateY(100%);pointer-events:none}
+.js .hero__txt .eyebrow,.js .hero__sub,.js .hero__cta{opacity:0}
+.js .hero__media{opacity:0}
+.js .draw{stroke-dasharray:2000;stroke-dashoffset:2000}
+body.lang-swap main,body.lang-swap footer{transition:opacity .25s;opacity:.0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .js [data-reveal],.js .hero__txt .eyebrow,.js .hero__sub,.js .hero__cta,.js .hero__media{opacity:1;transform:none}
+  .js .reveal-img img{transform:none}.js .draw{stroke-dashoffset:0}.preloader{display:none}.marq__t{animation:none}
+}
+
+.no-anim [data-reveal],.no-anim .hero__txt .eyebrow,.no-anim .hero__sub,.no-anim .hero__cta,.no-anim .hero__media{opacity:1!important;transform:none!important}
+.no-anim .reveal-img img{transform:none!important}.no-anim .draw{stroke-dashoffset:0!important}.no-anim .preloader{display:none!important}
